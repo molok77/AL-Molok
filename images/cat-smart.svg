@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#13254f"/>
+      <stop offset="55%" stop-color="#081024"/>
+      <stop offset="100%" stop-color="#040814"/>
+    </radialGradient>
+    <radialGradient id="cyanHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="goldHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#d4af37" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#d4af37" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f6e08e"/>
+      <stop offset="50%" stop-color="#d4af37"/>
+      <stop offset="100%" stop-color="#9e7418"/>
+    </linearGradient>
+    <linearGradient id="cyanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7dd3fc"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="bezel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0b1120"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#bgGlow)"/>
+
+  <!-- Ambient Halos -->
+  <circle cx="400" cy="250" r="210" fill="url(#cyanHalo)"/>
+  <circle cx="400" cy="250" r="150" fill="url(#goldHalo)"/>
+
+  <!-- Circuit Traces -->
+  <g fill="none" stroke="#38bdf8" stroke-opacity="0.24" stroke-width="1.8">
+    <path d="M0 120 H130 L175 165 H250"/>
+    <path d="M0 380 H150 L205 325 H270"/>
+    <path d="M800 120 H670 L625 165 H550"/>
+    <path d="M800 380 H650 L595 325 H530"/>
+    <path d="M400 0 V70 M400 430 V500"/>
+    <path d="M180 0 V65 L235 120"/>
+    <path d="M620 0 V65 L565 120"/>
+  </g>
+  <g fill="#f6e08e">
+    <circle cx="130" cy="120" r="4"/>
+    <circle cx="250" cy="165" r="4.5"/>
+    <circle cx="150" cy="380" r="4"/>
+    <circle cx="270" cy="325" r="4.5"/>
+    <circle cx="670" cy="120" r="4"/>
+    <circle cx="550" cy="165" r="4.5"/>
+    <circle cx="650" cy="380" r="4"/>
+    <circle cx="530" cy="325" r="4.5"/>
+  </g>
+
+  <!-- Orbit Rings -->
+  <circle cx="400" cy="250" r="175" fill="none" stroke="url(#goldGrad)" stroke-opacity="0.25" stroke-width="1.2" stroke-dasharray="10 10"/>
+  <circle cx="400" cy="250" r="138" fill="none" stroke="#38bdf8" stroke-opacity="0.32" stroke-width="1.2" stroke-dasharray="4 12"/>
+
+  <!-- Left Satellite Node: Smart Camera -->
+  <g transform="translate(175, 245)">
+    <rect x="-48" y="-44" width="96" height="88" rx="22" fill="url(#bezel)" stroke="url(#goldGrad)" stroke-width="2"/>
+    <circle cx="0" cy="-2" r="24" fill="#040814" stroke="#38bdf8" stroke-width="2"/>
+    <circle cx="0" cy="-2" r="12" fill="#0c2848" stroke="#7dd3fc" stroke-width="1.5"/>
+    <circle cx="-4" cy="-6" r="3.5" fill="#7dd3fc" opacity="0.85"/>
+    <circle cx="28" cy="-26" r="3.5" fill="#22c55e"/>
+  </g>
+
+  <!-- Right Satellite Node: Smart Home Hub -->
+  <g transform="translate(625, 245)">
+    <circle cx="0" cy="0" r="48" fill="url(#bezel)" stroke="url(#cyanGrad)" stroke-width="2"/>
+    <circle cx="0" cy="0" r="30" fill="#060d20" stroke="url(#goldGrad)" stroke-width="1.5" stroke-opacity="0.6"/>
+    <!-- Wi-Fi Waves -->
+    <g fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round">
+      <path d="M-16 2 A22 22 0 0 1 16 2"/>
+      <path d="M-10 9 A13 13 0 0 1 10 9"/>
+      <circle cx="0" cy="15" r="2.5" fill="#f6e08e" stroke="none"/>
+    </g>
+  </g>
+
+  <!-- Center Hero: Luxury Smartwatch -->
+  <g transform="translate(400, 250)">
+    <!-- Strap -->
+    <rect x="-38" y="-142" width="76" height="82" rx="18" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+    <rect x="-38" y="60" width="76" height="82" rx="18" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+    <!-- Watch Case -->
+    <rect x="-74" y="-88" width="148" height="176" rx="38" fill="url(#bezel)" stroke="url(#goldGrad)" stroke-width="4.5"/>
+    <!-- Digital Crown -->
+    <rect x="74" y="-28" width="11" height="36" rx="5" fill="url(#goldGrad)"/>
+    <rect x="74" y="18" width="8" height="22" rx="4" fill="#64748b"/>
+    <!-- Display -->
+    <rect x="-60" y="-74" width="120" height="148" rx="28" fill="#040814" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.5"/>
+    <!-- Clock Ring -->
+    <circle cx="0" cy="-6" r="40" fill="none" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="6"/>
+    <path d="M0 -46 A40 40 0 1 1 -36 11" fill="none" stroke="url(#cyanGrad)" stroke-width="6" stroke-linecap="round"/>
+    <path d="M0 -34 A28 28 0 0 1 26 5" fill="none" stroke="url(#goldGrad)" stroke-width="4.5" stroke-linecap="round"/>
+    <!-- Watch Hands -->
+    <line x1="0" y1="-6" x2="0" y2="-28" stroke="#f6e08e" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="0" y1="-6" x2="18" y2="2" stroke="#7dd3fc" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="0" cy="-6" r="4.5" fill="#f6e08e"/>
+    <!-- Bottom Metrics Dots -->
+    <rect x="-32" y="48" width="16" height="6" rx="3" fill="#38bdf8"/>
+    <rect x="-8" y="48" width="16" height="6" rx="3" fill="#d4af37"/>
+    <rect x="16" y="48" width="16" height="6" rx="3" fill="#22c55e"/>
+  </g>
+</svg>

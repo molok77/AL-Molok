@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <radialGradient id="bgRose" cx="50%" cy="48%" r="65%">
+      <stop offset="0%" stop-color="#2a1b3d"/>
+      <stop offset="52%" stop-color="#111630"/>
+      <stop offset="100%" stop-color="#050918"/>
+    </radialGradient>
+    <radialGradient id="roseHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e8b4bc" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#e8b4bc" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="goldHalo2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#d4af37" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#d4af37" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="roseGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7dce0"/>
+      <stop offset="50%" stop-color="#e8b4bc"/>
+      <stop offset="100%" stop-color="#b97884"/>
+    </linearGradient>
+    <linearGradient id="goldGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f6e08e"/>
+      <stop offset="100%" stop-color="#b88b21"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#bgRose)"/>
+  <circle cx="400" cy="248" r="220" fill="url(#roseHalo)"/>
+  <circle cx="400" cy="248" r="145" fill="url(#goldHalo2)"/>
+
+  <!-- Delicate Geometric Circuit Lines -->
+  <g fill="none" stroke="#e8b4bc" stroke-opacity="0.2" stroke-width="1.6">
+    <path d="M0 140 H145 L195 190 H265"/>
+    <path d="M0 360 H165 L215 310 H275"/>
+    <path d="M800 140 H655 L605 190 H535"/>
+    <path d="M800 360 H635 L585 310 H525"/>
+  </g>
+  <g fill="#f6e08e" opacity="0.85">
+    <circle cx="145" cy="140" r="3.5"/>
+    <circle cx="265" cy="190" r="4"/>
+    <circle cx="165" cy="360" r="3.5"/>
+    <circle cx="275" cy="310" r="4"/>
+    <circle cx="655" cy="140" r="3.5"/>
+    <circle cx="535" cy="190" r="4"/>
+    <circle cx="635" cy="360" r="3.5"/>
+    <circle cx="525" cy="310" r="4"/>
+  </g>
+
+  <!-- Privacy Concentric Rings -->
+  <circle cx="400" cy="250" r="175" fill="none" stroke="url(#roseGold)" stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="12 8"/>
+  <circle cx="400" cy="250" r="140" fill="none" stroke="url(#goldGrad2)" stroke-opacity="0.3" stroke-width="1.2"/>
+
+  <!-- Precision Smartphone Centerpiece -->
+  <g transform="translate(400, 250)">
+    <rect x="-78" y="-145" width="156" height="290" rx="28" fill="#0b1022" stroke="url(#roseGold)" stroke-width="4"/>
+    <rect x="-66" y="-131" width="132" height="262" rx="20" fill="#060916" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="1.2"/>
+    <!-- Dynamic Notch -->
+    <rect x="-26" y="-118" width="52" height="12" rx="6" fill="#182138"/>
+    <!-- Shield Emblem Inside Screen -->
+    <path d="M0 -68 L52 -46 V10 C52 50 28 78 0 92 C-28 78 -52 50 -52 10 V-46 Z" fill="#191632" stroke="url(#goldGrad2)" stroke-width="3"/>
+    <path d="M0 -54 L40 -36 V8 C40 40 21 63 0 75 C-21 63 -40 40 -40 8 V-36 Z" fill="none" stroke="url(#roseGold)" stroke-opacity="0.55" stroke-width="1.5"/>
+    <!-- Lock Icon -->
+    <path d="M-16 0 V-14 A16 16 0 0 1 16 -14 V0" fill="none" stroke="url(#roseGold)" stroke-width="4" stroke-linecap="round"/>
+    <rect x="-22" y="-2" width="44" height="36" rx="9" fill="url(#roseGold)"/>
+    <circle cx="0" cy="13" r="4.5" fill="#18122b"/>
+    <rect x="-2" y="15" width="4" height="9" rx="2" fill="#18122b"/>
+  </g>
+
+  <!-- Floating Precision Tool Badges -->
+  <g transform="translate(195, 250)">
+    <circle r="38" fill="#141830" stroke="url(#goldGrad2)" stroke-width="2"/>
+    <!-- Sparkle / Precision Cross -->
+    <path d="M0 -18 L4 -4 L18 0 L4 4 L0 18 L-4 4 L-18 0 L-4 -4 Z" fill="url(#roseGold)"/>
+  </g>
+  <g transform="translate(605, 250)">
+    <circle r="38" fill="#141830" stroke="url(#roseGold)" stroke-width="2"/>
+    <!-- Check Shield -->
+    <path d="M-13 1 L-4 10 L14 -10" fill="none" stroke="url(#goldGrad2)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
