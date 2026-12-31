@@ -482,11 +482,35 @@
     });
   }
 
-  // Delegate clicks for Description button, Eye button, and Product WhatsApp buttons
+  // Delegate clicks for Description toggle button, Eye button, and Product WhatsApp buttons
   document.addEventListener('click', (e) => {
-    const descTrigger = e.target.closest('.card-quickview-btn, .btn-desc-royal');
-    if (descTrigger) {
-      const card = descTrigger.closest('.product-card');
+    const descToggleBtn = e.target.closest('.btn-desc-royal');
+    if (descToggleBtn) {
+      e.preventDefault();
+      const targetId = descToggleBtn.getAttribute('aria-controls');
+      const collapseEl = targetId ? document.getElementById(targetId) : null;
+      if (collapseEl) {
+        const isExpanded = descToggleBtn.getAttribute('aria-expanded') === 'true';
+        const newExpanded = !isExpanded;
+
+        descToggleBtn.setAttribute('aria-expanded', String(newExpanded));
+        collapseEl.setAttribute('aria-hidden', String(!newExpanded));
+        collapseEl.classList.toggle('is-expanded', newExpanded);
+
+        const labelEl = descToggleBtn.querySelector('.toggle-label');
+        if (labelEl) {
+          labelEl.textContent = newExpanded ? 'إخفاء الوصف والمواصفات' : 'عرض الوصف والمواصفات';
+        }
+      } else {
+        const card = descToggleBtn.closest('.product-card');
+        if (card) openQuickView(extractCardData(card));
+      }
+      return;
+    }
+
+    const qvTrigger = e.target.closest('.card-quickview-btn');
+    if (qvTrigger) {
+      const card = qvTrigger.closest('.product-card');
       if (!card) return;
       openQuickView(extractCardData(card));
       return;
@@ -558,4 +582,42 @@
   yearEls.forEach((el) => {
     el.textContent = currentYear;
   });
+
+  /* -------------------------------------------------------------------
+     10. Suppress 'Powered by Netlify' HUD Badge
+     ------------------------------------------------------------------- */
+  function removeNetlifyBadge() {
+    const iframes = document.querySelectorAll(
+      'iframe[data-nl-ready], iframe[style*="2147483645"], iframe[style*="z-index: 2147483645"]'
+    );
+    iframes.forEach((f) => f.remove());
+    const scripts = document.querySelectorAll('script[data-nf-variant]');
+    scripts.forEach((s) => s.remove());
+  }
+
+  removeNetlifyBadge();
+
+  if (window.MutationObserver) {
+    const badgeObserver = new MutationObserver((mutations) => {
+      for (const mutation of mutations) {
+        for (const node of mutation.addedNodes) {
+          if (node.nodeType === 1) {
+            if (
+              (node.tagName === 'IFRAME' &&
+                (node.style?.zIndex === '2147483645' ||
+                  node.getAttribute('style')?.includes('2147483645') ||
+                  node.dataset?.nlReady)) ||
+              (node.tagName === 'SCRIPT' && node.dataset && node.dataset.nfVariant)
+            ) {
+              node.remove();
+            }
+          }
+        }
+      }
+    });
+
+    if (document.documentElement) {
+      badgeObserver.observe(document.documentElement, { childList: true, subtree: true });
+    }
+  }
 })();
