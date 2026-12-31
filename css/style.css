@@ -1080,15 +1080,24 @@ img {
   color: var(--gold-light) !important;
   border: 1px solid rgba(223, 192, 99, 0.45);
   font-weight: 800;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   border-radius: 12px;
-  padding: 0.6rem 1rem;
+  padding: 0.58rem 0.95rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
   cursor: pointer;
   transition: all 0.26s ease;
+  width: 100%;
+}
+.btn-desc-royal .toggle-chevron {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  margin-inline-start: auto;
+  font-size: 0.85rem;
+}
+.btn-desc-royal[aria-expanded="true"] .toggle-chevron {
+  transform: rotate(180deg);
 }
 .btn-desc-royal:hover {
   background: linear-gradient(135deg, var(--gold-light), var(--gold));
@@ -1118,6 +1127,26 @@ img {
   color: #1f1730 !important;
   border-color: var(--rose-gold);
   box-shadow: 0 10px 26px var(--rose-gold-glow);
+}
+
+/* Product Details Collapsible Panel */
+.product-details-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.34s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.28s ease, margin 0.28s ease;
+  opacity: 0;
+  overflow: hidden;
+  margin-top: 0;
+}
+.product-details-collapse[aria-hidden="false"],
+.product-details-collapse.is-expanded {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  margin-top: 0.85rem;
+}
+.product-details-inner {
+  min-height: 0;
+  overflow: hidden;
 }
 
 /* Women's Privacy Highlight Spotlight */
@@ -1500,4 +1529,27 @@ img {
   .form-royal-card {
     padding: 1.45rem;
   }
+}
+
+/* -------------------------------------------------------------------
+   Netlify Badge Suppression (Removes / Hides 'Powered by Netlify' HUD)
+   ------------------------------------------------------------------- */
+iframe[data-nl-ready],
+iframe[style*="2147483645"],
+iframe[style*="z-index: 2147483645"],
+iframe[srcdoc*="Powered by Netlify"],
+.nl-badge,
+.nl-wrap,
+#nl-badge,
+#nl-card {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  clip-path: inset(100%) !important;
+  position: absolute !important;
+  left: -9999px !important;
+  top: -9999px !important;
 }
